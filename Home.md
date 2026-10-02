@@ -2,7 +2,7 @@
 
 [ProxCenter](https://github.com/yjscloud/ProxCenter) 是对接 **Proxmox VE 8.x / 9.x** 的
 自托管 Web 管理面板：虚拟机与 **LXC 容器**的全生命周期、cloud-init 模板流水线、网络与
-防火墙、监控大盘、快照与备份、浏览器内控制台（VNC / 串口）、多用户权限与操作审计，另含
+防火墙、监控大盘、快照与备份、浏览器内 VNC 控制台、多用户权限与操作审计，另含
 SSH 防暴力破解、端口与进程异常检测、安全基线加固。Apache-2.0。
 
 ![控制台仪表盘](https://github.com/yjscloud/ProxCenter/raw/main/docs/screenshots/dashboard.png)

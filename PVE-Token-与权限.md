@@ -60,7 +60,7 @@ pveum acl modify / --tokens 'panel@pve!panel' --roles PVEVMAdmin   # 给 Token �
 
 ## 4. 控制台要另填一个 PVE 账号
 
-**Proxmox 不允许用 API Token 打开 VNC / 串口控制台** —— 这类接口只接受「用用户密码换取的
+**Proxmox 不允许用 API Token 打开 VNC 控制台** —— 这类接口只接受「用用户密码换取的
 ticket」。所以要在浏览器里用控制台，得在面板设置里另外填一个 PVE 账号：
 
 ```bash
