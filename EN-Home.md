@@ -32,7 +32,7 @@ port and process anomaly detection, and security baseline hardening. Apache-2.0.
 ```bash
 pveum user add panel@pve --comment "ProxCenter panel"
 pveum user token add panel@pve panel --privsep 0
-pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser
+pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser,PVEAuditor,PVEVMUser
 ```
 
 The command prints a `full-tokenid` (like `panel@pve!panel`) and a token secret. You will paste

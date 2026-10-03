@@ -27,7 +27,7 @@ SSH 防暴力破解、端口与进程异常检测、安全基线加固。Apache-
 ```bash
 pveum user add panel@pve --comment "ProxCenter panel"
 pveum user token add panel@pve panel --privsep 0
-pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser
+pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser,PVEAuditor,PVEVMUser
 ```
 
 命令会打印 `full-tokenid`（形如 `panel@pve!panel`）与 token 密钥，这两串后面要填进面板。

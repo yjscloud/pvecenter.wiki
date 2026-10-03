@@ -21,7 +21,7 @@ The output contains `full-tokenid` (like `panel@pve!panel`) and the token secret
 ## 2. Grant permissions
 
 ```bash
-pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser
+pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser,PVEAuditor,PVEVMUser
 ```
 
 Or split them for least privilege:

@@ -25,7 +25,7 @@ pveum user token add panel@pve panel --privsep 0
 ## 2. 授权
 
 ```bash
-pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser
+pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser,PVEAuditor,PVEVMUser
 ```
 
 按最小权限拆开更安全，按需挑：
