@@ -5,28 +5,11 @@
 Three ways, in order of preference. Feature documentation and the full list of settings live in the
 [README](https://github.com/yjscloud/ProxCenter#readme); this page only covers getting it running.
 
-## Option 1 — Docker (recommended)
+## Option 1 — one command (`deploy.sh`) (recommended)
 
-The host only needs Docker — no Node, no Python, no MySQL:
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/yjscloud/ProxCenter/main/docker-compose.yml
-docker compose up -d
-```
-
-Sign in at `http://<your-ip>:8080` as `admin` / `ProxCenter@2026`. All three passwords
-(`ADMIN_PASSWORD` / `DB_PASSWORD` / `MYSQL_ROOT_PASSWORD`) live in the compose file — search for
-`★ 改这里`. Its header explains `${NAME:-default}` piece by piece, so the `:-` is not mistaken for
-part of the password. Upgrading is `docker compose pull && docker compose up -d`.
-
-- **Host-security pages read nothing** inside a container: `/var/log` and `/proc` belong to the
-  container. The mounts that fix it are commented out in the compose file.
-
-> Passwords only take effect on first initialisation, and `SECRET_KEY` is generated on first start
-> into the `panel_data` volume — leave it alone. Details in
-> [the README's Docker section](https://github.com/yjscloud/ProxCenter#3-docker-recommended).
-
-## Option 2 — one command (`deploy.sh`)
+It installs a systemd unit — the panel comes back after a reboot and restarts if the process dies,
+and `systemctl restart` is all it takes after a code change. The panel and the database run on the
+host itself, which is what you want for a long-lived installation.
 
 ### Requirements
 
@@ -81,6 +64,28 @@ sudo ./deploy.sh --port 9000 --db-name proxcenter_panel \
 only the keys you passed on the command line are overwritten, and `SECRET_KEY` is never touched — it
 is the encryption root for stored ciphertext, so replacing it makes every stored PVE token and SMTP
 password undecryptable.
+
+## Option 2 — Docker
+
+Prefer not to install Python, Node or MySQL on the host? Then run it in a container — the host only
+needs Docker:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/yjscloud/ProxCenter/main/docker-compose.yml
+docker compose up -d
+```
+
+Sign in at `http://<your-ip>:8080` as `admin` / `ProxCenter@2026`. All three passwords
+(`ADMIN_PASSWORD` / `DB_PASSWORD` / `MYSQL_ROOT_PASSWORD`) live in the compose file — search for
+`★ 改这里`. Its header explains `${NAME:-default}` piece by piece, so the `:-` is not mistaken for
+part of the password. Upgrading is `docker compose pull && docker compose up -d`.
+
+- **Host-security pages read nothing** inside a container: `/var/log` and `/proc` belong to the
+  container. The mounts that fix it are commented out in the compose file.
+
+> Passwords only take effect on first initialisation, and `SECRET_KEY` is generated on first start
+> into the `panel_data` volume — leave it alone. Details in
+> [the README's Docker section](https://github.com/yjscloud/ProxCenter#4-docker).
 
 ## Option 3 — manual (development)
 
@@ -167,6 +172,8 @@ git pull && sudo ./deploy.sh --skip-frontend   # backend only: reuse dist/, much
 
 A frontend-only change can also be handled by building locally and copying `dist/` up, then
 restarting the service.
+
+A Docker install upgrades differently: `docker compose pull && docker compose up -d`.
 
 ## Passwords
 
