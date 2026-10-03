@@ -19,11 +19,6 @@ Sign in at `http://<your-ip>:8080` as `admin` / `ProxCenter@2026`. All three pas
 `★ 改这里`. Its header explains `${NAME:-default}` piece by piece, so the `:-` is not mistaken for
 part of the password. Upgrading is `docker compose pull && docker compose up -d`.
 
-- **Pull reports `denied`?** GHCR packages are private by default, so an anonymous pull fails until
-  the maintainer flips the visibility to Public once, at
-  <https://github.com/users/yjscloud/packages/container/proxcenter/settings>. Docker Hub is the
-  alternative, where images are public by default:
-  `PROXCENTER_IMAGE=docker.io/yjscloud/proxcenter:latest docker compose up -d`.
 - **Host-security pages read nothing** inside a container: `/var/log` and `/proc` belong to the
   container. The mounts that fix it are commented out in the compose file.
 
