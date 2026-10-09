@@ -128,3 +128,25 @@ GRANT ALTER ON proxcenter_panel.* TO 'proxcenter'@'localhost';
 ```
 
 (Substitute your database name and account.)
+
+## After updating, the UI still looks old or is missing new features
+
+The update finished and the version number changed, yet the UI looks the same (a newly added
+button is nowhere to be found). That usually means the **frontend build did not follow**: the
+backend code is current, the service runs, the page opens — the UI is just serving the previous
+`dist/`.
+
+The panel now reports this itself: open **Settings → Panel version and updates**; a
+"frontend build and backend differ in version" notice is exactly that. Rebuild by hand:
+
+```bash
+cd /data/proxcenter        # your install directory
+npm install                # dependencies may not have been synced across a skipped release
+npm run build
+sudo systemctl restart proxcenter
+```
+
+Since 0.2.3 `deploy.sh` **checks the frontend dependencies on every run** (it returns in seconds
+when nothing changed), so the "skipped a release, new dependency missing, build fails with a wall
+of `Cannot find module`" failure no longer happens; a stale build is also reported on the settings
+page together with the commands to fix it.
