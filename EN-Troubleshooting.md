@@ -90,3 +90,41 @@ automatically, but a full storage pool can only be fixed by using another pool.
 those paths belong to the container rather than the host, and the pages say so instead of showing an
 empty list. Mount the host paths read-only if you want them — the comments in `docker-compose.yml`
 describe how — and note that the panel never writes to them.
+
+## After upgrading: the pages show data from a few minutes ago
+
+"Port and process detection" and "Security baseline" do not read a stored record — they **SSH into
+every host and run a probe** (up to 45 seconds per host). So that nobody waits for that, the panel
+**shows the previous result immediately and rescans in the background**. The "collected at"
+timestamp at the top of the page tells you which run you are looking at.
+
+All of this is expected:
+
+- the page appears **instantly** while the timestamp is a few minutes old;
+- until that background rescan finishes you are still looking at the previous result — reopening or
+  reloading once will pick up the new one;
+- a stale result is used for at most **15 minutes**; anything older is discarded and the request
+  waits for a real scan.
+
+To force a real scan right now, use **"Rescan"** in the page header — it bypasses the cache.
+
+With many hosts a single scan still takes a while (16 hosts are probed concurrently, i.e.
+`ceil(hosts / 16)` batches). That concurrency is a backend constant, `PROBE_CONCURRENCY`
+(`backend/app/baseline.py`), **not** an `.env` option — raise it if your fleet is far larger.
+
+## After upgrading: the `target_guest` warning in the log
+
+```
+给 audit_log 补 target_guest 失败：创建时间回填会退化成查不到
+```
+
+On the first start after an upgrade the panel adds a column and an index to the audit table (used to
+answer "when was this guest cloned?" quickly). That needs `ALTER` on the database account.
+**Missing it does not break anything** — the only effect is that a cloned guest may show the
+inherited template time as its creation time. Grant it and restart:
+
+```sql
+GRANT ALTER ON proxcenter_panel.* TO 'proxcenter'@'localhost';
+```
+
+(Substitute your database name and account.)

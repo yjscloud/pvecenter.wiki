@@ -173,6 +173,11 @@ git pull && sudo ./deploy.sh --skip-frontend   # backend only: reuse dist/, much
 A frontend-only change can also be handled by building locally and copying `dist/` up, then
 restarting the service.
 
+**The first start after an upgrade adds any new columns and indexes by itself** (you will see it in
+the log); that needs `ALTER` on the database account. Without it the panel still starts — it only
+logs a warning and the one feature that depends on it degrades, see
+[Troubleshooting](EN-Troubleshooting).
+
 A Docker install upgrades differently: `docker compose pull && docker compose up -d`.
 
 ## Passwords
