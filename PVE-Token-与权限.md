@@ -7,7 +7,7 @@ Proxmox 默认新建的 Token 没有任何权限。
 
 ```bash
 # 不要直接用 root@pam
-pveum user add panel@pve --comment "ProxCenter panel"
+pveum user add panel@pve --comment "pvecenter panel"
 
 # --privsep 0 表示该 token 继承用户的全部权限
 pveum user token add panel@pve panel --privsep 0

@@ -24,8 +24,8 @@ The tell-tale sign is `privsep = 1` in `pveum token list`. Details in
 ## The service will not start: how to read the logs
 
 ```bash
-systemctl status proxcenter --no-pager -l
-journalctl -u proxcenter -n 50 --no-pager
+systemctl status pvecenter --no-pager -l
+journalctl -u pvecenter -n 50 --no-pager
 tail -n 50 logs/panel.log
 ```
 
@@ -123,7 +123,7 @@ Missing it does not break anything: the only effect is that a cloned guest may s
 template time as its creation time. Grant it and restart:
 
 ```sql
-GRANT ALTER ON proxcenter_panel.* TO 'proxcenter'@'localhost';
+GRANT ALTER ON pvecenter_panel.* TO 'pvecenter'@'localhost';
 ```
 
 (Substitute your database name and account.)
@@ -138,10 +138,10 @@ The panel now reports this itself. Open Settings → Panel version and updates; 
 backend differ in version" notice is exactly that. Rebuild by hand:
 
 ```bash
-cd /data/proxcenter        # your install directory
+cd /data/pvecenter        # your install directory
 npm install                # dependencies may not have been synced across a skipped release
 npm run build
-sudo systemctl restart proxcenter
+sudo systemctl restart pvecenter
 ```
 
 Since 0.2.3 `deploy.sh` checks the frontend dependencies on every run, and it returns in seconds when

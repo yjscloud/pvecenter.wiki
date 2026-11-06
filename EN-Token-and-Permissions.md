@@ -9,7 +9,7 @@ usually not because the panel is broken: a token newly created by Proxmox has no
 
 ```bash
 # do not use root@pam directly
-pveum user add panel@pve --comment "ProxCenter panel"
+pveum user add panel@pve --comment "pvecenter panel"
 
 # --privsep 0 means the token inherits every permission of the user
 pveum user token add panel@pve panel --privsep 0

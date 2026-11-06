@@ -1,4 +1,4 @@
-**ProxCenter**
+**pvecenter**
 
 - [首页](Home)
 - [安装与部署](安装与部署)
@@ -18,7 +18,7 @@
 
 ---
 
-- [仓库](https://github.com/yjscloud/ProxCenter)
-- [Releases](https://github.com/yjscloud/ProxCenter/releases)
-- [Issues](https://github.com/yjscloud/ProxCenter/issues)
-- [英文 README](https://github.com/yjscloud/ProxCenter/blob/main/README.en.md)
+- [仓库](https://github.com/yjscloud/pvecenter)
+- [Releases](https://github.com/yjscloud/pvecenter/releases)
+- [Issues](https://github.com/yjscloud/pvecenter/issues)
+- [英文 README](https://github.com/yjscloud/pvecenter/blob/main/README.en.md)

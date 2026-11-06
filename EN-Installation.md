@@ -3,7 +3,7 @@
 **中文版：[安装与部署](安装与部署)**
 
 Three ways, in order of preference. Feature documentation and the full list of settings live in the
-[README](https://github.com/yjscloud/ProxCenter#readme); this page only covers getting it running.
+[README](https://github.com/yjscloud/pvecenter#readme); this page only covers getting it running.
 
 ## Option 1 — one command (`deploy.sh`) (recommended)
 
@@ -21,14 +21,14 @@ host itself, which is what you want for a long-lived installation.
 | MySQL | 8.x (MariaDB works too) | the panel only supports MySQL; create the database first, the panel creates the tables |
 
 ```sql
-CREATE DATABASE proxcenter_panel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE pvecenter_panel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### One command
 
 ```bash
-git clone https://github.com/yjscloud/ProxCenter.git
-cd ProxCenter
+git clone https://github.com/yjscloud/pvecenter.git
+cd pvecenter
 sudo ./deploy.sh
 ```
 
@@ -39,12 +39,12 @@ creates the database and user and verifies by connecting with the panel's own ac
 frontend into `dist/` → installs a systemd service enabled at boot → calls `/api/health` and prints
 the panel URL plus the one-time initial admin password.
 
-Defaults are port `8080`, database `proxcenter_panel`, user `proxcenter`. Pass your own values
+Defaults are port `8080`, database `pvecenter_panel`, user `pvecenter`. Pass your own values
 instead; it still will not ask:
 
 ```bash
-sudo ./deploy.sh --port 9000 --db-name proxcenter_panel \
-                 --db-user proxcenter --db-password '<strong password>' \
+sudo ./deploy.sh --port 9000 --db-name pvecenter_panel \
+                 --db-user pvecenter --db-password '<strong password>' \
                  --mysql-root-password '<MySQL root password>'
 ```
 
@@ -71,11 +71,11 @@ Prefer not to install Python, Node or MySQL on the host? Run it in a container; 
 Docker:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/yjscloud/ProxCenter/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/yjscloud/pvecenter/main/docker-compose.yml
 docker compose up -d
 ```
 
-Sign in at `http://<your-ip>:8080` as `admin` / `ProxCenter@2026`. All three passwords
+Sign in at `http://<your-ip>:8080` as `admin` / `pvecenter@2026`. All three passwords
 (`ADMIN_PASSWORD` / `DB_PASSWORD` / `MYSQL_ROOT_PASSWORD`) live in the compose file, search for
 `★ 改这里`. Its header explains `${NAME:-default}` piece by piece, so the `:-` is not mistaken for
 part of the password. Upgrading is `docker compose pull && docker compose up -d`.
@@ -85,7 +85,7 @@ container rather than the host. The mounts that fix it are commented out in the 
 
 > Passwords only take effect on first initialisation, and `SECRET_KEY` is generated on first start
 > into the `panel_data` volume. Leave it alone. Details in
-> [the README's Docker section](https://github.com/yjscloud/ProxCenter#4-docker).
+> [the README's Docker section](https://github.com/yjscloud/pvecenter#4-docker).
 
 ## Option 3 — manual (development)
 
@@ -112,12 +112,12 @@ the foreground, with the backend serving `dist/` directly, use `./start-prod.sh`
 
 ## systemd service
 
-`deploy.sh` renders exactly this unit into `/etc/systemd/system/proxcenter.service`; adjust the
+`deploy.sh` renders exactly this unit into `/etc/systemd/system/pvecenter.service`; adjust the
 paths to your installation directory:
 
 ```ini
 [Unit]
-Description=ProxCenter - Proxmox VE 管理面板 (FastAPI :8080)
+Description=pvecenter - Proxmox VE 管理面板 (FastAPI :8080)
 After=network-online.target
 Wants=network-online.target
 Before=nginx.service
@@ -125,25 +125,25 @@ Before=nginx.service
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/data/proxcenter/backend
+WorkingDirectory=/data/pvecenter/backend
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/data/proxcenter/.venv/bin/python /data/proxcenter/backend/run.py
+ExecStart=/data/pvecenter/.venv/bin/python /data/pvecenter/backend/run.py
 Restart=always
 RestartSec=5
 # graceful exit is slow; force it after 15s so restarts are not held up
 TimeoutStopSec=15
 KillSignal=SIGTERM
-StandardOutput=append:/data/proxcenter/logs/panel.log
-StandardError=append:/data/proxcenter/logs/panel.log
+StandardOutput=append:/data/pvecenter/logs/panel.log
+StandardError=append:/data/pvecenter/logs/panel.log
 
 [Install]
 WantedBy=multi-user.target
 ```
 
 ```bash
-systemctl enable --now proxcenter
-systemctl status proxcenter
-journalctl -u proxcenter -f      # or: tail -f /data/proxcenter/logs/panel.log
+systemctl enable --now pvecenter
+systemctl status pvecenter
+journalctl -u pvecenter -f      # or: tail -f /data/pvecenter/logs/panel.log
 ```
 
 ## Nginx + HTTPS (required if it is reachable from the internet)
@@ -152,10 +152,10 @@ The panel does not speak TLS itself, so terminate it in Nginx or Caddy and proxy
 Two things to get right: the proxy must forward the `Upgrade` header or the console cannot connect,
 and `proxy_read_timeout` has to be generous because the console is long-lived. The frontend is served
 by the backend by default; to serve `dist/` from Nginx instead, add
-`root /var/www/proxcenter/dist;` and `location / { try_files $uri $uri/ /index.html; }`.
+`root /var/www/pvecenter/dist;` and `location / { try_files $uri $uri/ /index.html; }`.
 
 The complete configuration (80 → 443 redirect, certificates, HSTS, every `proxy_set_header`) is in
-[the README's HTTPS section](https://github.com/yjscloud/ProxCenter#5-put-it-behind-https). What this
+[the README's HTTPS section](https://github.com/yjscloud/pvecenter#5-put-it-behind-https). What this
 page stresses is the panel side: reaching 8080 directly is still plaintext, so both of these belong
 in `.env`:
 
@@ -195,4 +195,4 @@ A Docker install upgrades differently: `docker compose pull && docker compose up
   deployment that already has an administrator, changing it does nothing to the existing login.
 - Forgotten it? With SMTP configured, the login page's "forgot password" flow sends a reset mail.
   Without a mail channel there is currently no command-line recovery path, so open an
-  [issue](https://github.com/yjscloud/ProxCenter/issues) and describe the situation.
+  [issue](https://github.com/yjscloud/pvecenter/issues) and describe the situation.

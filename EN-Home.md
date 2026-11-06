@@ -1,14 +1,14 @@
-# ProxCenter Wiki
+# pvecenter Wiki
 
-[ProxCenter](https://github.com/yjscloud/ProxCenter) is a self-hosted web management panel for
+[pvecenter](https://github.com/yjscloud/pvecenter) is a self-hosted web management panel for
 Proxmox VE 8.x / 9.x. It covers the full lifecycle of virtual machines and LXC containers, a
 cloud-init template pipeline, networking and firewall, monitoring dashboards, snapshots and backups,
 an in-browser VNC console, multi-user permissions and an audit log, plus SSH brute-force protection,
 port and process anomaly detection and security baseline hardening. Apache-2.0.
 
-![Dashboard](https://github.com/yjscloud/ProxCenter/raw/main/docs/screenshots/dashboard.png)
+![Dashboard](https://github.com/yjscloud/pvecenter/raw/main/docs/screenshots/dashboard.png)
 
-> The repository [README](https://github.com/yjscloud/ProxCenter#readme) is the authoritative source
+> The repository [README](https://github.com/yjscloud/pvecenter#readme) is the authoritative source
 > for the full feature list and every configuration option. This wiki only expands on the three
 > things people actually get stuck on: installing, configuring and troubleshooting. If something is
 > broken, start with [Troubleshooting](EN-Troubleshooting).
@@ -30,7 +30,7 @@ port and process anomaly detection and security baseline hardening. Apache-2.0.
 Step 1, create a token on a PVE node and grant it permissions. Do not use `root@pam`:
 
 ```bash
-pveum user add panel@pve --comment "ProxCenter panel"
+pveum user add panel@pve --comment "pvecenter panel"
 pveum user token add panel@pve panel --privsep 0
 pveum acl modify / --user panel@pve --roles PVEVMAdmin,PVEDatastoreUser,PVESDNUser,PVEAuditor,PVEVMUser
 ```
@@ -41,11 +41,11 @@ into the panel later.
 Step 2, install it on the machine that will run the panel. Docker is the shortest path:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/yjscloud/ProxCenter/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/yjscloud/pvecenter/main/docker-compose.yml
 docker compose up -d
 ```
 
-Sign in at `http://<your-ip>:8080` as `admin` with `ProxCenter@2026`, then change that password.
+Sign in at `http://<your-ip>:8080` as `admin` with `pvecenter@2026`, then change that password.
 Prefer bare metal with `sudo ./deploy.sh`? See [Installation](EN-Installation); it generates random
 credentials and prints the initial admin password exactly once.
 
@@ -56,7 +56,7 @@ Step 3, after signing in, two things to do:
 
 ## Links
 
-- Repository and full documentation: <https://github.com/yjscloud/ProxCenter>
-- English README: <https://github.com/yjscloud/ProxCenter/blob/main/README.en.md>
-- Issues and suggestions: <https://github.com/yjscloud/ProxCenter/issues>
-- Releases: <https://github.com/yjscloud/ProxCenter/releases>
+- Repository and full documentation: <https://github.com/yjscloud/pvecenter>
+- English README: <https://github.com/yjscloud/pvecenter/blob/main/README.en.md>
+- Issues and suggestions: <https://github.com/yjscloud/pvecenter/issues>
+- Releases: <https://github.com/yjscloud/pvecenter/releases>
